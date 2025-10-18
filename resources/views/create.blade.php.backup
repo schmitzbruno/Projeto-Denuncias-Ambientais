@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3° Pelotão Ambiental da Brigada Militar de Torres</title>
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header fade-in-up">
+        <div class="header-content">
+            <!-- Brasão Esquerda -->
+            <div class="brasao-container">
+                <img src="/img/Brasão_Brigada_Militar_do_Rio_Grande_do_Sul.png" 
+                     alt="Brasão da Brigada Militar do Rio Grande do Sul" 
+                     class="brasao-img">
+            </div>
+            
+            <!-- Texto Central -->
+            <div class="texto-central">
+                <h1 class="header-title">3° Pelotão Ambiental de Torres</h1>
+                <p class="header-subtitle">Denúncias Ambientais</p>
+            </div>
+            
+            <!-- Brasão Direita -->
+            <div class="brasao-container">
+                <img src="/img/cabm.png" 
+                     alt="Brasão do Comando Ambiental" 
+                     class="brasao-img">
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <!-- Mensagens de sucesso/erro -->
+        @if(session('success'))
+            <div class="alert alert-success">
+                {{ session('success') }}
+            </div>
+        @endif
+
+        @if(session('error'))
+            <div class="alert alert-danger">
+                {{ session('error') }}
+            </div>
+        @endif
+
+        <div class="info-card fade-in-up">
+            <h2 class="info-title text-lg">
+                O 3° Pelotão Ambiental da Brigada Militar de Torres é responsável pelos seguintes municípios:
+            </h2>
+            <div class="cities">
+                <span class="city-tag text-sm">Torres</span>
+                <span class="city-tag text-sm">Arroio do Sal</span>
+                <span class="city-tag text-sm">Dom Pedro de Alcântara</span>
+                <span class="city-tag text-sm">Morrinhos do Sul</span>
+                <span class="city-tag text-sm">Mampituba</span>
+                <span class="city-tag text-sm">Três Cachoeiras</span>
+                <span class="city-tag text-sm">Três Forquilhas</span>
+            </div>
+        </div>
+
+        <div class="form-container fade-in-up">
+            <h2 class="form-title text-lg">📝 Faça aqui sua Denúncia Ambiental</h2>
+            <form action="{{ route('reports.store') }}" method="POST">
+                @csrf
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name" class="text-sm">👤 Nome Completo:</label>
+                        <input type="text" id="name" name="name" required placeholder="Digite seu nome completo" value="{{ old('name') }}">
+                        @error('name')
+                            <span class="error-message">{{ $message }}</span>
+                        @enderror
+                    </div>
+                    <div class="form-group">
+                        <label for="phone" class="text-sm">📱 Telefone:</label>
+                        <input type="tel" id="phone" name="phone" required pattern="\d{10,11}" placeholder="(XX) XXXXX-XXXX" value="{{ old('phone') }}">
+                        @error('phone')
+                            <span class="error-message">{{ $message }}</span>
+                        @enderror
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="cidade" class="text-sm">🏙️ Cidade:</label>
+                        <select id="cidade" name="cidade_category" required>
+                            <option value="">Selecione a cidade</option>
+                            <option value="arroio do sal" {{ old('cidade_category') == 'arroio do sal' ? 'selected' : '' }}>Arroio do Sal</option>
+                            <option value="dom pedro de alcantara" {{ old('cidade_category') == 'dom pedro de alcantara' ? 'selected' : '' }}>Dom Pedro de Alcântara</option>
+                            <option value="mampituba" {{ old('cidade_category') == 'mampituba' ? 'selected' : '' }}>Mampituba</option>
+                            <option value="morrinhos do sul" {{ old('cidade_category') == 'morrinhos do sul' ? 'selected' : '' }}>Morrinhos do Sul</option>
+                            <option value="torres" {{ old('cidade_category') == 'torres' ? 'selected' : '' }}>Torres</option>
+                            <option value="tres cachoeiras" {{ old('cidade_category') == 'tres cachoeiras' ? 'selected' : '' }}>Três Cachoeiras</option>
+                            <option value="tres forquilhas" {{ old('cidade_category') == 'tres forquilhas' ? 'selected' : '' }}>Três Forquilhas</option>
+                        </select>
+                        @error('cidade_category')
+                            <span class="error-message">{{ $message }}</span>
+                        @enderror
+                    </div>
+                    <div class="form-group">
+                        <label for="address" class="text-sm">📍 Endereço/Local da denúncia:</label>
+                        <input type="text" id="address" name="address" required placeholder="Rua, número, bairro, ponto de referência" value="{{ old('address') }}">
+                        @error('address')
+                            <span class="error-message">{{ $message }}</span>
+                        @enderror
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="crime" class="text-sm">⚖️ Tipo de Crime Ambiental:</label>
+                    <select id="crime" name="crime_category" required>
+                        <option value="">Selecione o tipo de crime</option>
+                        <option value="atividade sem licenciamento ambiental" {{ old('crime_category') == 'atividade sem licenciamento ambiental' ? 'selected' : '' }}>🏭 Atividade sem Licenciamento Ambiental</option>
+                        <option value="desmatamento" {{ old('crime_category') == 'desmatamento' ? 'selected' : '' }}>🌳 Desmatamento</option>
+                        <option value="maus tratos" {{ old('crime_category') == 'maus tratos' ? 'selected' : '' }}>🐕 Maus Tratos a Animais</option>
+                        <option value="passaro em cativeiro" {{ old('crime_category') == 'passaro em cativeiro' ? 'selected' : '' }}>🦜 Pássaros em Cativeiro</option>
+                        <option value="poluicao" {{ old('crime_category') == 'poluicao' ? 'selected' : '' }}>🏭 Poluição</option>
+                        <option value="rinhas de galos" {{ old('crime_category') == 'rinhas de galos' ? 'selected' : '' }}>🐓 Rinha de Galos</option>
+                        <option value="outros crimes" {{ old('crime_category') == 'outros crimes' ? 'selected' : '' }}>❓ Outros Crimes Ambientais</option>
+                    </select>
+                    @error('crime_category')
+                        <span class="error-message">{{ $message }}</span>
+                    @enderror
+                </div>
+
+                <div class="form-group">
+                    <label for="description" class="text-sm">📄 Descrição Detalhada do Fato:</label>
+                    <textarea id="description" name="description" required placeholder="Descreva detalhadamente o que aconteceu, quando, onde, se há testemunhas, o nome do autor, pontos de referência, características, etc. Quanto mais detalhes, melhor será a averiguação da denúncia.">{{ old('description') }}</textarea>
+                    @error('description')
+                        <span class="error-message">{{ $message }}</span>
+                    @enderror
+                </div>
+
+                <div class="alert alert-warning fade-in-up">
+                    <h4 class="alert-title">⚠️ Informações Importantes:</h4>
+                    <ul>
+                        <li>Todas as informações serão tratadas com sigilo.</li>
+                        <li>Denúncias falsas podem gerar responsabilização civil e criminal.</li>
+                        <li>Você pode acompanhar o andamento da sua denúncia.</li>
+                        <li>Em casos de emergência, ligue 190!</li>
+                    </ul>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="btn btn-primary">🚀 Enviar Denúncia</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="footer fade-in-up">
+            <div class="footer-icon">🌱</div>
+            <div class="footer-text">
+                Protegendo o meio ambiente<br>
+                Torres e região
+            </div>
+        </div>
+    </div>
+</body>
+</html>
